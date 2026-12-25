@@ -60,6 +60,7 @@ function Contact(){
   return <div className="split">
     <div><h2>Let’s talk.</h2><p>Have an internship opportunity, a project idea or a question about my work? Send me a message.</p>
       <p><a href={'mailto:'+email}>{email}</a></p>
+      <p><a href="tel:+919441252131">+91 94412 52131</a></p>
       <address>Medchal, Hyderabad, Telangana, India<br/>Home district · Khammam, Telangana</address><Resume/>
     </div>
     <form action="https://formspree.io/f/mqedndgr" method="post" onSubmit={send}>
