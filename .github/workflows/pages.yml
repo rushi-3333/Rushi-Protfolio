@@ -4,11 +4,15 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
+    outputs:
+      publish: ${{ steps.resume.outputs.publish }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -18,15 +22,21 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - id: resume
         if: github.event_name != 'pull_request'
+        run: bash scripts/sync-resume.sh
+      - run: npm ci
+        if: steps.resume.outputs.publish != 'false'
+      - run: npm run lint
+        if: steps.resume.outputs.publish != 'false'
+      - run: npm run build
+        if: steps.resume.outputs.publish != 'false'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.resume.outputs.publish == 'true'
         with:
           path: dist
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
