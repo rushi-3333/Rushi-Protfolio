@@ -9,12 +9,3 @@ createRoot(rootEl).render(
     <App />
   </StrictMode>,
 )
-
-// Hide loading screen with shine after app has mounted
-const loader = document.getElementById('app-loader')
-if (loader) {
-  requestAnimationFrame(() => {
-    loader.classList.add('hidden')
-    setTimeout(() => loader.remove(), 450)
-  })
-}
