@@ -1,60 +1,108 @@
-* { box-sizing: border-box }
-:root { --accent:#a63415; --ink:#20231f; --line:#d8d7ce }
-body { margin:auto; width:min(90%,1120px); background:#faf9f4; color:var(--ink); font:16px/1.55 system-ui,sans-serif }
-a { color:inherit; text-decoration:none; transition:color .2s, transform .2s }
-a:hover, .brand span, small, b { color:var(--accent) }
-header,nav,.hero,.actions,aside,.icons,footer { display:flex; align-items:center; justify-content:space-between; gap:24px }
-header { padding:20px 0; border-bottom:1px solid var(--line) }
-.brand,h1,h2,h3 { font-family:Georgia,serif; letter-spacing:-.045em; line-height:1.06 }
-.brand { font-weight:bold; font-size:34px }
-nav,footer { font-size:15px; font-weight:550 }
-section,footer { padding:56px 0 }
-small { font:bold 12px monospace; letter-spacing:.1em; text-transform:uppercase }
-h1 { font-weight:400; font-size:clamp(38px,5.65vw,76px); margin:22px 0 }
-p { color:#51544e; margin:0 }
-.hero p { font-size:19px; max-width:46ch }
-figure { width:33%; margin:0 1% 0 0; flex:none; transform:rotate(2deg) }
-img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:50% 50% 6px 6px; box-shadow:9px 9px #ed885c }
-.actions { margin-top:30px; justify-content:start; font-size:21px }
-svg { vertical-align:middle }
-.button { background:var(--ink); color:white; padding:14px 21px; border-radius:30px; font:bold 15px system-ui }
-.button:hover { color:white; background:var(--accent) }
-.button svg { margin-left:10px }
-aside { padding:22px 3%; background:#edece3; border-radius:12px; flex-wrap:wrap; gap:12px }
-h2 { font-size:clamp(34px,4vw,48px); font-weight:400; margin:0 0 32px }
-.cards,#achievements,.row { display:grid; gap:18px }
-.cards { grid-template-columns:repeat(3,1fr) }
-.cards a { padding:26px; display:flex; flex-direction:column; background:#f9e4d6; border-radius:18px }
-.cards a:nth-child(2) { background:#e2ebdf }
-.cards a:last-child { background:#e4e8f4 }
-.icons { font-size:26px }
-h3 { font-size:27px; margin:36px 0 12px }
-b { margin-top:auto; padding-top:24px; font-size:13px; overflow-wrap:anywhere }
-.row { grid-template-columns:28% auto; padding:16px 0 }
-.row,#achievements,footer { border-top:1px solid var(--line) }
-#achievements { grid-template-columns:1fr 1fr; gap:40px }
-ul { padding-left:20px }
-li { margin-bottom:14px }
-li::marker { color:var(--accent) }
-footer { flex-wrap:wrap }
-footer h2 { width:100%; margin:0 }
-footer a:first-of-type { color:var(--accent); margin-right:auto }
-@media (prefers-reduced-motion:no-preference) {
-  html { scroll-behavior:smooth }
-  .cards a:hover,.actions a:hover { transform:translateY(-4px) }
+*{box-sizing:border-box}
+:root{--ink:#191931;--purple:#5642b7;--line:#dcd9ee;--peach:#ff995f}
+body{margin:auto;width:min(90%,1190px);background:radial-gradient(ellipse at 90% 16%,#e6e2ff,transparent 50%),#faf9ff;color:var(--ink);font:16px/1.6 system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+a:hover,nav [aria-current],em,small{color:var(--purple)}
+svg{vertical-align:middle}
+header,nav,footer,.actions,.player,.brand,.button,button,.strip,small,.topLink{display:flex;align-items:center;gap:18px}
+header,footer{padding:22px 0;justify-content:space-between;font-size:14px;font-weight:650}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:26px;letter-spacing:-1px;gap:7px}
+.brand span,h1 span{color:#df5721}
+.topLink{border:1px solid var(--ink);border-radius:40px;padding:8px 15px;gap:8px}
+main{padding:55px 0}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(38px,6vw,82px);margin:16px 0 35px}
+.hero h1{font-size:clamp(42px,6.5vw,89px);line-height:.99;letter-spacing:-.065em;margin:22px 0}
+em{font-family:Georgia,serif;font-weight:500}
+h2{font-size:clamp(30px,4vw,48px);margin:45px 0 26px}
+h3{font-size:24px;margin:18px 0 10px;overflow-wrap:anywhere}
+p,address{color:#484963;font-size:17px}
+p a,aside>a:not(.button){color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+address{margin:20px 0;font-style:normal}
+small{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;gap:8px}
+.hero,.split{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.hero p{max-width:50ch;font-size:18px}
+.actions,footer{flex-wrap:wrap}
+.actions{gap:12px;margin:28px 0}
+button,.button{font:650 15px system-ui;gap:10px;padding:14px 19px;border-radius:40px;border:1px solid var(--ink);background:white;color:var(--ink);cursor:pointer;width:fit-content;justify-content:center}
+.menu{display:none}
+.primary,[aria-pressed=true],.player button{background:var(--ink);color:white}
+button:hover,.button:hover{background:var(--purple);color:white;border-color:var(--purple)}
+.scene{position:relative;border:2px solid var(--ink);border-radius:30px;box-shadow:7px 7px var(--ink);background:white}
+img{width:100%;display:block;aspect-ratio:1;object-fit:cover;border-radius:26px}
+.scene img{border-radius:28px 28px 0 0;aspect-ratio:1.13}
+.spark{position:absolute;right:-18px;top:-48px;font-size:85px;color:#ffbd4d;-webkit-text-stroke:2px var(--ink)}
+.bubble{position:absolute;bottom:114px;left:5%;max-width:90%;border-radius:15px 15px 15px 2px;padding:10px 16px;font-weight:700;background:white;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);line-height:1.4}
+.player{padding:15px 5% 7px;gap:12px;font:600 13px monospace}
+.player button{flex:none;font-size:14px;padding:11px 15px}
+progress{min-width:0;flex:1;accent-color:var(--purple)}
+details{padding:0 5% 12px;font-size:13px;color:#575674}
+summary{cursor:pointer}
+.scene:has(details[open]) .bubble{display:none}
+.strip{margin:55px 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);border-radius:20px;color:#e7e3ff;padding:28px;gap:20px}
+.strip a{font-size:14px}
+.strip strong{display:block;font-size:23px;color:#ffba8c}
+.strip a:hover{color:white;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+article,.card,aside,form{padding:28px;border:1px solid var(--line);background:#ffffffdb;border-radius:22px}
+.grid>*:nth-child(3n+2){background:#eeebff}
+.grid>*:nth-child(3n){background:#fff0e8}
+.grid p{font-size:16px;margin:10px 0}
+.card{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.card small{justify-content:space-between}
+.card svg{font-size:23px}
+.card b{margin-top:auto;padding-top:20px;font-size:14px}
+.split{align-items:start;grid-template-columns:1.1fr .9fr}
+.split article{margin:12px 0}
+.split h3{margin:10px 0}
+aside img{margin-bottom:25px}
+label{display:block;font-weight:600;margin-bottom:20px}
+input,textarea{display:block;margin-top:6px;border:1px solid #aaa6be;padding:12px;width:100%;font:inherit;border-radius:10px;resize:vertical}
+footer{border-top:1px solid var(--line);justify-content:start}
+footer a:first-child{margin-right:auto}
+@media(prefers-reduced-motion:no-preference){
+  .scene{animation:arrive .55s ease-out}
+  .spark{animation:twinkle 4s ease-in-out infinite}
+  .talking .bubble{animation:speak .65s ease-in-out infinite alternate}
+  .card,.button,button{transition:transform .2s,box-shadow .2s}
+  .card:hover,.button:hover,button:hover{transform:translateY(-3px);box-shadow:3px 4px var(--ink)}
+  @keyframes arrive{from{transform:translateY(12px) scale(.97)}}
+  @keyframes twinkle{50%{transform:rotate(20deg) scale(.88)}}
+  @keyframes speak{to{transform:translateY(-4px)}}
 }
-@media(max-width:850px) {
-  .cards,#achievements { grid-template-columns:1fr }
-  aside { display:grid; grid-template-columns:1fr 1fr }
+@media(max-width:1000px){
+  header{flex-wrap:wrap}
+  nav{order:4;width:100%;justify-content:space-between}
+  .grid,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{gap:4%}
 }
-@media(max-width:650px) {
-  header,.hero { flex-direction:column; align-items:start; gap:16px }
-  nav { width:100%; gap:6px; font-size:clamp(12px,3.45vw,15px); flex-wrap:wrap }
-  section,footer { padding:36px 0 }
-  figure { width:44%; max-width:160px; order:-1; margin-bottom:16px }
-  h1 { font-size:10.4vw; margin:14px 0 }
-  .hero p { font-size:17px }
-  aside,.row { grid-template-columns:1fr; gap:5px }
-  aside { padding:18px }
-  .actions,footer { gap:17px; flex-wrap:wrap }
+@media(max-width:760px){
+  .hero,.split{grid-template-columns:minmax(0,1fr);gap:32px}
+  .scene{width:min(100%,490px);justify-self:center}
+  .hero h1{font-size:clamp(46px,11.3vw,75px)}
+  .hero h1 br:nth-of-type(2){display:none}
+  .actions{margin:18px 0}
+  main{padding:32px 0}
+  .menu{display:flex;padding:10px;order:3}
+  .topLink{margin-left:auto;font-size:13px}
+  nav{display:none}
+  nav.open{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .spark{font-size:60px;top:-33px;right:-13px}
+  .grid{grid-template-columns:1fr}
+  .strip{padding:18px;gap:14px}
+  .strip strong{font-size:19px}
+  .strip a{font-size:12px}
+  header{gap:10px;padding:14px 0}
+  .bubble{font-size:14px}
+  .player{gap:6px}
+  .player button{font-size:13px;padding:10px}
+  .button,button{padding:12px 14px;font-size:14px}
+  form,aside,article,.card{padding:20px}
+}
+@media(max-width:760px){
+  .scene{min-width:0}
+  .spark{right:4px;top:-30px}
+  .hero h1{font-size:clamp(38px,11.3vw,75px)}
+  .hero>div{min-width:0}
 }
