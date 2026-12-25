@@ -1,0 +1,118 @@
+import {FaSalesforce} from "react-icons/fa"
+import {useState} from 'react'
+import {FiArrowUpRight,FiGithub,FiMic,FiCalendar,FiLayers,FiFileText,FiCheckSquare,FiClock,FiUsers,FiCoffee,FiShoppingBag,FiScissors,FiGrid,FiCode,FiAward,FiBookmark,FiSearch,FiPlus,FiCpu,FiGlobe,FiDatabase,FiTool,FiTerminal} from 'react-icons/fi'
+import {SiGooglecloud,SiCisco,SiHackerrank} from 'react-icons/si'
+import {projects,credentials,skills,awards,github} from './content'
+import './showcase.css'
+
+const visuals=[FiMic,FiLayers,FiCalendar,FiFileText,FiCheckSquare,FiClock,FiUsers,FiCoffee,FiShoppingBag,FiScissors,FiGrid,FiCode]
+const number=n=>String(n+1).padStart(2,'0')
+
+function Illustration({index}){
+  const Icon=visuals[index] || FiCode
+  return <div className={'illustration art'+index%4} aria-hidden="true">
+    <div className="object">
+      <div className="plate shadowPlate"/>
+      <div className="plate glassPlate"/>
+      <div className="plate symbol"><Icon strokeWidth={1.45}/></div>
+      <span className="detail">
+        {index===0 ? [8,16,25,13,20,29,12,17,7].map((n,i)=><i key={i} style={{height:n}}/>) :
+          index===2 ? <FiCheckSquare/> : <FiCode/>}
+      </span>
+    </div>
+  </div>
+}
+
+export function Projects(){
+  const [filter,setFilter]=useState('All')
+  const items=projects.filter(p=>filter==='All'||p[2]===filter)
+  return <>
+    <div className="actions filters">{['All','AI','Web','Practice'].map(type=>
+      <button key={type} aria-pressed={type===filter} onClick={()=>setFilter(type)}>{type}</button>)}
+      <span aria-live="polite">{items.length} repositories</span>
+    </div>
+    <ol className="path">
+      {items.map(project=>{
+        const [title,repo,type,text,stack]=project
+        const index=projects.indexOf(project)
+        return <li key={repo}>
+          <span className="node">{number(index)}</span>
+          <div className="description">
+            <small>{type==='AI'?'Applied AI':type==='Web'?'Web development':'Practice'}</small>
+            <h3><a href={github+'/'+repo}>{title} <FiArrowUpRight/></a></h3>
+            <p>{text}</p>
+            <div className="tags">{stack.split(' · ').map(s=><span key={s}>{s}</span>)}</div>
+          </div>
+          <Illustration index={index}/>
+        </li>
+      })}
+    </ol>
+    <a className="button repoLink" href={github+'?tab=repositories'}><FiGithub/> All repositories on GitHub <FiArrowUpRight/></a>
+  </>
+}
+
+const symbols=[FiTerminal,FiGlobe,FiDatabase,FiCpu,FiTool,FiUsers]
+export function Skills(){
+  return <div className="expertise">{skills.map(([label,tools,example],i)=>{
+    const Icon=symbols[i]
+    return <details key={label}><summary>
+      <strong><Icon/>{label}</strong><span>{tools}</span><FiPlus/>
+    </summary><p>{example}</p></details>
+  })}</div>
+}
+
+function Medal({place}){
+  const id='metal'+place
+  const gold=place===1
+  const colors=gold?['#925521','#ffdb86','#fff3c5','#ce872c']:['#676f89','#d0daed','#ffffff','#929eb3']
+  return <svg viewBox="0 0 160 172" className="medal" aria-hidden="true">
+    <defs>
+      <linearGradient id={id} x2="1" y2=".8">{colors.map((c,i)=><stop key={c} offset={i/3} stopColor={c}/>)}</linearGradient>
+      <linearGradient id={id+'inside'} x1="1" x2="0" y2="1">{colors.map((c,i)=><stop key={c} offset={i/3} stopColor={c}/>)}</linearGradient>
+    </defs>
+    <path d="M46 90 18 162 50 149 64 171 84 109 104 171 116 148 146 158 113 85Z" fill={gold?'#9275e8':'#5475b6'}/>
+    <circle cx="80" cy="71" r="63" fill={colors[0]}/>
+    <circle cx="80" cy="67" r="63" fill={'url(#'+id+')'}/>
+    <circle cx="80" cy="67" r="54" fill={'url(#'+id+'inside)'} stroke={colors[0]}/>
+    <circle cx="80" cy="67" r="47" fill="none" stroke={colors[0]} strokeDasharray="1 4" strokeWidth="2"/>
+    <text x="80" y="88" textAnchor="middle" fill={colors[0]} fontSize="68" fontWeight="bold" fontFamily="Georgia,serif">{place}</text>
+  </svg>
+}
+export function Awards(){
+  return <>
+    <div className="honours">
+      {awards.slice(0,2).map(([,title],i)=><div key={title}>
+        <Medal place={i+1}/><div><small>{i?'Second':'First'} place</small><h3>{title}</h3>
+        {!i && <span>CMR Engineering College · Sep 2025</span>}</div>
+      </div>)}
+    </div>
+    <dl className="distinctions">{awards.slice(2).map(([,title,detail],i)=>
+      <div key={title}><dt>{i<2?<FiAward/>:<FiBookmark/>}{title}</dt>
+        <dd>{['Finalist','Data structures and algorithms rank holder'][i]||detail}</dd></div>)}</dl>
+  </>
+}
+const logos={Salesforce:FaSalesforce,'Google Cloud':SiGooglecloud,Cisco:SiCisco,HackerRank:SiHackerrank}
+export function Credentials(){
+  const [search,setSearch]=useState('')
+  const terms=search.toLowerCase().trim().split(/\s+/)
+  const matches=credentials.filter(item=>terms.every(term=>item.join(' ').toLowerCase().includes(term)))
+  const issuers=[...new Set(matches.map(item=>item[0]))]
+  return <div className="catalog">
+    <div className="lookup">
+      <small>Certifications & training</small>
+      <p role="status">{matches.length} of {credentials.length} entries</p>
+      <label><FiSearch/><input type="search" placeholder="Search issuer or topic" aria-label="Search certifications" value={search} onChange={e=>setSearch(e.target.value)}/></label>
+      {search && <button onClick={()=>setSearch('')}>Clear search</button>}
+    </div>
+    <div>{!matches.length && <p>No matches. Try Java, cloud or Salesforce.</p>}
+      {issuers.map(issuer=>{
+        const Logo=logos[issuer]
+        return <div className="issuer" key={issuer}>
+          <h3>{Logo?<Logo aria-hidden="true"/>:<span aria-hidden="true">{issuer.slice(0,1)}</span>}{issuer}</h3>
+          <ul>{matches.filter(row=>row[0]===issuer).map(([,title,detail])=>
+            <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ul>
+        </div>
+      })}
+    </div>
+  </div>
+}
