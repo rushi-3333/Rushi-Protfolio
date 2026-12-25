@@ -33,15 +33,6 @@ button:hover,.button:hover{background:var(--purple);color:white;border-color:var
 .strip a{font-size:14px}
 .strip strong{display:block;font-size:23px;color:#ffba8c}
 .strip a:hover{color:white;text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-article,.card,aside,form{padding:28px;border:1px solid var(--line);background:#ffffffdb;border-radius:22px}
-.grid>*:nth-child(3n+2){background:#eeebff}
-.grid>*:nth-child(3n){background:#fff0e8}
-.grid p{font-size:16px;margin:10px 0}
-.card{display:flex;flex-direction:column;overflow-wrap:anywhere}
-.card small{justify-content:space-between}
-.card svg{font-size:23px}
-.card b{margin-top:auto;padding-top:20px;font-size:14px}
 .split{align-items:start;grid-template-columns:1.1fr .9fr}
 .split article{margin:12px 0}
 .split h3{margin:10px 0}
@@ -51,13 +42,13 @@ input,textarea{display:block;margin-top:6px;border:1px solid #aaa6be;padding:12p
 footer{border-top:1px solid var(--line);justify-content:start}
 footer a:first-child{margin-right:auto}
 @media(prefers-reduced-motion:no-preference){
-  .card,.button,button{transition:transform .2s,box-shadow .2s}
-  .card:hover,.button:hover,button:hover{transform:translateY(-3px);box-shadow:3px 4px var(--ink)}
+  .button,button{transition:transform .2s,box-shadow .2s}
+  .button:hover,button:hover{transform:translateY(-3px);box-shadow:3px 4px var(--ink)}
 }
 @media(max-width:1000px){
   header{flex-wrap:wrap}
   nav{order:4;width:100%;justify-content:space-between}
-  .grid,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{gap:4%}
 }
 @media(max-width:760px){
@@ -70,13 +61,13 @@ footer a:first-child{margin-right:auto}
   .topLink{margin-left:auto;font-size:13px}
   nav{display:none}
   nav.open{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .grid{grid-template-columns:1fr}
+
   .strip{padding:18px;gap:14px}
   .strip strong{font-size:19px}
   .strip a{font-size:12px}
   header{gap:10px;padding:14px 0}
   .button,button{padding:12px 14px;font-size:14px}
-  form,aside,article,.card{padding:20px}
+  form,aside,article{padding:20px}
 }
 @media(max-width:760px){
   .hero h1{font-size:clamp(38px,11.3vw,75px)}

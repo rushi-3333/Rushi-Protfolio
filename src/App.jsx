@@ -1,8 +1,9 @@
+import {Projects,Skills,Awards,Credentials} from './Showcase'
 import Intro from './Intro'
 import { download } from './download'
 import { useEffect, useState } from 'react'
-import { FiArrowUpRight, FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail,  FiMenu, FiX, FiStar } from 'react-icons/fi'
-import { pages, projects, awards, skills, credentials, github, linkedin, email } from './content'
+import { FiArrowUpRight, FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail,  FiMenu, FiX } from 'react-icons/fi'
+import { pages, projects, github, linkedin, email } from './content'
 
 const routes = {home:Home, projects:Projects, about:About, skills:Skills, achievements:Awards, certifications:Credentials, contact:Contact}
 const name = 'M Rushendra Sai Murali Krishna'
@@ -43,27 +44,6 @@ function About() {
     <a href="https://leetcode.com/u/rushi_2115/">LeetCode ↗</a>
   </aside></div>
 }
-function Cards({items}) {
-  return <div className="grid">{items.map(([title,repo,type,text,stack])=>
-    <a className="card" key={repo} href={github+'/'+repo}>
-      <small>{type} <FiArrowUpRight/></small><h3>{title}</h3><p>{text}</p><b>{stack}</b>
-    </a>)}</div>
-}
-function Projects() {
-  const [filter,setFilter]=useState('All')
-  const items=projects.filter(p=>filter==='All'||p[2]===filter)
-  return <><div className="actions">{['All','AI','Web','Practice'].map(type=>
-    <button key={type} aria-pressed={type===filter} onClick={()=>setFilter(type)}>{type}</button>)}
-    <span aria-live="polite">{items.length} repositories</span></div><Cards items={items}/>
-    <p><a href={github+'?tab=repositories'}>View the latest repositories on GitHub ↗</a></p></>
-}
-function List({items}) {
-  return <div className="grid">{items.map(([label,title,detail])=>
-    <article key={title}><small><FiStar/> {label}</small><h3>{title}</h3><p>{detail}</p></article>)}</div>
-}
-function Skills(){return <List items={skills}/>}
-function Awards(){return <List items={awards}/>}
-function Credentials(){return <List items={credentials}/>}
 function Contact(){
   const [status,setStatus]=useState('')
   async function send(e){

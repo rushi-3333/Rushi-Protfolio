@@ -1,3 +1,4 @@
+import speech from './speech.json'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
@@ -100,9 +101,10 @@ for(const side of [-1,1]){
   ball(head,0x502c28,side*.079,-.225,.491,.106,.019,.021).rotation.z=-side*.16
 }
 ball(head,skin,0,-.112,.513,.076,.079,.066)
-const lips=group(head,0,-.288,.467)
-ball(lips,0x682c32,0,0,0,.14,.054,.019)
-ball(lips,white,0,.017,.014,.116,.023,.01)
+const lips=group(head,0,-.297,.482)
+ball(lips,0x441529,0,0,0,.145,.06,.026)
+const teeth=ball(lips,white,0,.029,.019,.117,.018,.012)
+const tongue=ball(lips,0xe67c77,0,-.034,.018,.079,.016,.009)
 ball(head,hair,0,.385,-.09,.603,.36,.531)
 for(let i=0;i<15;i++){
   const x=(i%8-3.5)*.136
@@ -148,7 +150,13 @@ window.draw=t=>{
   body.rotation.y=.084*walk*Math.sin(step)
   head.rotation.set(.16*sit*(1-turn)-.1*turn+.035*Math.sin(4*t),turn*(-person.rotation.y*.75+.07*Math.sin(t*2)),.045*Math.sin(t*2.6))
   for(const eye of eyes)eye.scale.y=1-.94*Math.pow(Math.max(0,Math.cos(t*2.3+2)),80)
-  lips.scale.y=.53+talk*(.52+.4*Math.sin(t*25)+.13*Math.cos(t*15))
+  const frame=Math.round(t*20)
+  const open=(speech[frame]||0)*.78+(speech[frame+1]||0)*.22
+  lips.scale.y=.22+open*1.25
+  lips.scale.x=1.04-.26*open
+  lips.position.y=-.289-.036*open
+  teeth.visible=open>.12
+  tongue.visible=open>.38
   for(const {s,thigh,shin,shoe,arm,fore,hand} of limbs){
     const stride=s*Math.sin(step)*walk
     thigh.rotation.x=-1.49*sit-.46*stride
@@ -160,10 +168,11 @@ window.draw=t=>{
     hand.rotation.z=.24*greet*Math.sin(t*9)
   }
   const zoom=ramp(2.4,5.25,t)
-  camera.zoom=1+.215*zoom
+  const close=ramp(4.4,6.4,t)*(1-.42*ramp(16.9,18.9,t))
+  camera.zoom=1+.215*zoom+1.21*close
   camera.updateProjectionMatrix()
-  camera.position.set(-3.7*(1-zoom),4.5,12)
-  camera.lookAt(.49-.19*zoom,1.63+.04*zoom,0)
+  camera.position.set(-3.7*(1-zoom),4.5-.78*close,12)
+  camera.lookAt(.49-.19*zoom-.59*close,1.63+.04*zoom+1.03*close,1.35*close)
   renderer.render(scene,camera)
 }
 window.draw(0)
