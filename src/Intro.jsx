@@ -1,3 +1,5 @@
+import {createPortal} from 'react-dom'
+import { FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { useEffect, useRef, useState } from 'react'
 
 const lines = [
@@ -6,67 +8,65 @@ const lines = [
   'Explore my projects, check out my hackathon wins, or send me a message!',
 ]
 
-export default function Intro() {
-  const film = useRef(null)
-  const voice = useRef(null)
-  const [line, setLine] = useState(0)
-  const [muted, setMuted] = useState(true)
-  const [finished, setFinished] = useState(false)
-  const [paused, setPaused] = useState(true)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    const video = film.current
-    const audio = voice.current
-    let active = true
-    function start() {
-      if (video.paused || video.ended || !active) return
-      audio.currentTime = video.currentTime
-      audio.play().catch(()=>{})
+export default function Intro({soundSlot}) {
+  const film=useRef(null)
+  const voice=useRef(null)
+  const [line,setLine]=useState(0)
+  const [audible,setAudible]=useState(false)
+  const [done,setDone]=useState(false)
+
+  useEffect(()=>{
+    const video=film.current
+    const audio=voice.current
+    const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Narration has its own clock. Scrolling or video buffering must not interrupt it.
+    function sync(){
+      const speaking=!audio.paused && !audio.ended
+      const t=speaking ? audio.currentTime : video.currentTime
+      setLine(t<6?0:t<13?1:2)
+      if(speaking && motion && video.readyState>=2 && !video.seeking &&
+         Math.abs(video.currentTime-t)>.45) video.currentTime=t
     }
-    function stop() { audio.pause() }
-    function sync() {
-      const t = video.currentTime
-      setLine(t < 6 ? 0 : t < 13 ? 1 : 2)
-      if (!audio.paused && Math.abs(audio.currentTime-t) > .32) audio.currentTime=t
-    }
-    const events={playing:start, waiting:stop, pause:stop, timeupdate:sync}
-    for(const [event,fn] of Object.entries(events)) video.addEventListener(event,fn)
-    const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting && video.currentTime>0 && !video.ended) video.pause()
-    })
-    observer.observe(video)
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash.replace('#home','')){
-      video.play().catch(()=>{if(active) setPaused(true)})
-    }
+    audio.addEventListener('timeupdate',sync)
+    video.addEventListener('timeupdate',sync)
+    if(motion) video.play().catch(()=>{})
+    audio.play().catch(()=>{})
     return ()=>{
-      active=false
-      observer.disconnect()
-      for(const [event,fn] of Object.entries(events)) video.removeEventListener(event,fn)
-      video.pause()
+      audio.removeEventListener('timeupdate',sync)
+      video.removeEventListener('timeupdate',sync)
       audio.pause()
+      video.pause()
     }
   },[])
-  function play(){
-    if(finished) film.current.currentTime=0
-    film.current.play().catch(()=>setFailed(true))
-    voice.current.currentTime=film.current.currentTime
-    voice.current.play().catch(()=>{})
+
+  function toggle(){
+    const audio=voice.current
+    if(!audio.paused){
+      audio.muted=!audio.muted
+      setAudible(!audio.muted)
+      return
+    }
+    // A user gesture may be required for sound. Give them the full introduction.
+    audio.muted=false
+    audio.currentTime=0
+    audio.play().catch(()=>setAudible(false))
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      film.current.currentTime=0
+      film.current.play().catch(()=>{})
+    }
   }
   return <figure className="studio">
     <video ref={film} muted playsInline poster="./desk.jpg" src="./hello.mp4"
-      aria-label="A 3D version of Rushi steps away from his laptop and waves"
-      onPlaying={()=>{setFinished(false);setPaused(false)}} onPause={()=>setPaused(true)}
-      onEnded={()=>{voice.current.pause();setFinished(true)}} onError={()=>setFailed(true)}/>
-    <audio ref={voice} src="./intro.mp3" preload="auto" onPlaying={()=>setMuted(false)} onPause={()=>setMuted(true)}/>
+      aria-label="A 3D version of Rushi steps away from his laptop and waves"/>
+    <audio ref={voice} src="./intro.mp3" preload="auto"
+      onPlaying={e=>setAudible(!e.currentTarget.muted)} onPause={()=>setAudible(false)}
+      onEnded={()=>setDone(true)} />
     <figcaption>
-      <div className="sound">
-        <small>Meet Rushi · 19s</small>
-        {failed ? <a href="./intro.mp3">Listen to intro</a> : <>
-          {!paused && !finished && <button onClick={()=>muted ? play() : voice.current.pause()}>{muted?'Sound on':'Mute'}</button>}
-          <button onClick={()=>finished || paused ? play() : film.current.pause()}>{finished?'Replay':paused?'Play':'Pause'}</button>
-        </>}
-      </div>
+      <div className="sound"><small>Meet Rushi · 19s</small></div>
       <div>{lines[line]}</div>
     </figcaption>
+    {!done && soundSlot && createPortal(<button className="soundToggle" aria-label={audible?'Sound off':'Sound on'} title={audible?'Sound off':'Sound on'} onClick={toggle}>
+      {audible?<><FiVolume2/> <span>Sound off</span></>:<><FiVolumeX/> <span>Sound on</span></>}
+    </button>,soundSlot)}
   </figure>
 }
