@@ -1,18 +1,16 @@
 # M Rushendra Sai Murali Krishna
 
-[Live portfolio](https://rushi-3333.github.io/Rushi-Protfolio/)
+[Portfolio](https://rushi-3333.github.io/Rushi-Protfolio/)
 
-Seven pages built with React and Vite. The HTML entries are generated at build time from the input list in vite.config.js and the matching HTML files. Keep paths relative for deployment under the repository name.
+One continuous React portfolio with seven anchored sections. The old HTML entry points still resolve to their matching sections.
 
 ## Development
 
-Use Node.js 24. Run `npm ci`, then `npm run dev`.
-Use `npm run lint`, `npm run build` and `npm run preview` before publishing.
-GitHub Actions checks pull requests and publishes dist on each push to main.
+Use Node.js 24, then run `npm ci` and `npm run dev`. Check changes with `npm run lint`, `npm run build` and `npm run preview`. GitHub Actions checks pull requests and publishes the production build on pushes to main.
 
 ## Content
 
-- Edit the project list, training, skills and links in src/content.js. Add new public repositories there.
-- The primary PDF buttons request a fresh export of the same Google Doc. Keep that document viewable by link and suitable for public sharing. Creating a different document requires updating its ID. The dated backup in public is a separate snapshot.
-- The contact page uses Formspree. Test with a mocked endpoint unless an actual message is intended.
-- The illustrated introduction uses AI narration with captions and a transcript. Playback starts only after a visitor presses play.
+- Edit project descriptions, credentials, skills and links in src/content.js.
+- Keep the résumé Google Doc public for viewing. The download handler retrieves a PDF without cookies or account redirects. The site has a same-origin backup. On main builds and hourly checks, scripts/sync-resume.sh validates the public export and refreshes the deployed PDF when needed. Scheduled syncs do not commit files back to Git.
+- The contact form uses Formspree. Mock requests when testing.
+- The intro is rendered from studio/scene.js. Open /studio/ in development to preview the scene. Render window.draw(frame / 20) at 864 × 720 for frames 0–379 and encode as H.264, 20 fps, yuv420p, with faststart. Save the first frame as public/desk.jpg. The separate narration is public/intro.mp3. The site respects reduced motion and does not require WebGL.

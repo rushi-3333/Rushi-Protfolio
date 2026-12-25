@@ -4,7 +4,7 @@ export const email = '238r1a6739@gmail.com'
 export const resume = 'https://docs.google.com/document/d/1tmKPeiH7cSAVNDc61CaK7ZRqbH854LOxQg1UV-t1gWA/export?format=pdf'
 
 export const pages = {
-  index: 'Home', about: 'About', projects: 'Projects', skills: 'Skills',
+  home: 'Home', projects: 'Projects', about: 'About', skills: 'Skills',
   achievements: 'Achievements', certifications: 'Certifications', contact: 'Contact',
 }
 
