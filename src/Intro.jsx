@@ -12,14 +12,14 @@ export default function Intro({soundSlot}) {
   const film=useRef(null)
   const voice=useRef(null)
   const [line,setLine]=useState(0)
-  const [audible,setAudible]=useState(false)
+  const [sound,setSound]=useState('on')
   const [done,setDone]=useState(false)
 
   useEffect(()=>{
     const video=film.current
     const audio=voice.current
     const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Narration has its own clock. Scrolling or video buffering must not interrupt it.
+    let active=true
     function sync(){
       const speaking=!audio.paused && !audio.ended
       const t=speaking ? audio.currentTime : video.currentTime
@@ -27,11 +27,33 @@ export default function Intro({soundSlot}) {
       if(speaking && motion && video.readyState>=2 && !video.seeking &&
          Math.abs(video.currentTime-t)>.45) video.currentTime=t
     }
+    function retry(event){
+      if(event.target.closest?.('.soundToggle') || audio.muted || audio.ended ||
+          !audio.paused || video.ended || !event.isTrusted) return
+      audio.currentTime=video.currentTime
+      audio.play().catch(()=>{})
+    }
+    function detach(){
+      document.removeEventListener('click',retry)
+      document.removeEventListener('keydown',retry)
+    }
+    audio.addEventListener('playing',detach)
     audio.addEventListener('timeupdate',sync)
     video.addEventListener('timeupdate',sync)
+    audio.muted=false
+    audio.play().catch(error=>{
+      if(!active) return
+      setSound('blocked')
+      if(error.name==='NotAllowedError'){
+        document.addEventListener('click',retry)
+        document.addEventListener('keydown',retry)
+      }
+    })
     if(motion) video.play().catch(()=>{})
-    audio.play().catch(()=>{})
     return ()=>{
+      active=false
+      detach()
+      audio.removeEventListener('playing',detach)
       audio.removeEventListener('timeupdate',sync)
       video.removeEventListener('timeupdate',sync)
       audio.pause()
@@ -41,32 +63,30 @@ export default function Intro({soundSlot}) {
 
   function toggle(){
     const audio=voice.current
-    if(!audio.paused){
-      audio.muted=!audio.muted
-      setAudible(!audio.muted)
-      return
-    }
-    // A user gesture may be required for sound. Give them the full introduction.
-    audio.muted=false
-    audio.currentTime=0
-    audio.play().catch(()=>setAudible(false))
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      film.current.currentTime=0
-      film.current.play().catch(()=>{})
+    audio.muted=sound==='on'
+    setSound(audio.muted?'off':'on')
+    if(!audio.muted && audio.paused){
+      const video=film.current
+      audio.currentTime=video.ended?0:video.currentTime
+      audio.play().catch(()=>setSound('blocked'))
+      if(video.ended && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        video.play().catch(()=>{})
+      }
     }
   }
+  const label=sound==='blocked'?'Enable sound':sound==='on'?'Sound on':'Sound off'
   return <figure className="studio">
     <video ref={film} muted playsInline poster="./desk.jpg" src="./hello.mp4"
       aria-label="A 3D version of Rushi steps away from his laptop and waves"/>
     <audio ref={voice} src="./intro.mp3" preload="auto"
-      onPlaying={e=>setAudible(!e.currentTarget.muted)} onPause={()=>setAudible(false)}
+      onPlaying={e=>setSound(e.currentTarget.muted?'off':'on')}
       onEnded={()=>setDone(true)} />
     <figcaption>
       <div className="sound"><small>Meet Rushi · 19s</small></div>
       <div>{lines[line]}</div>
     </figcaption>
-    {!done && soundSlot && createPortal(<button className="soundToggle" aria-label={audible?'Sound off':'Sound on'} title={audible?'Sound off':'Sound on'} onClick={toggle}>
-      {audible?<><FiVolume2/> <span>Sound off</span></>:<><FiVolumeX/> <span>Sound on</span></>}
+    {!done && soundSlot && createPortal(<button className="soundToggle" aria-label={label} aria-pressed={sound==='on'} title={sound==='on'?'Mute introduction':'Enable sound'} onClick={toggle}>
+      {sound==='on'?<FiVolume2/>:<FiVolumeX/>}<span>{label}</span>
     </button>,soundSlot)}
   </figure>
 }

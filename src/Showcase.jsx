@@ -24,7 +24,24 @@ function Illustration({index}){
 }
 
 const featured=projects.slice(0,4)
-function ProjectWheel(){
+const steps=[
+  ['Résumé + job description','Practice interview','Feedback report'],
+  ['Find similar offers','Compare prices','Apply rewards'],
+  ['Book an event','Request a manager','Download invoice'],
+  ['Upload a PDF','Ask a question','Read the answer'],
+]
+function ProjectPreview({index}){
+  const Icon=visuals[index]
+  return <div className={'blueprint art'+index} key={index} aria-hidden="true">
+    <div className="process">
+      <div className="processTop"><Icon/> <span>{featured[index][0]}</span></div>
+      {steps[index].map((text,i)=><div className="processRow" key={text}>
+        <b>{number(i)}</b>{text}
+      </div>)}
+    </div>
+  </div>
+}
+function FeaturedProjects(){
   const [step,setStep]=useState(0)
   const current=((step%4)+4)%4
   const [title,repo,,description,stack]=featured[current]
@@ -34,7 +51,7 @@ function ProjectWheel(){
     setStep(step+(distance===3?-1:distance))
   }
   return <div className="spotlight" role="group" aria-label="Featured projects">
-    <div className="wheel" style={{'--turn':(-step*90)+'deg'}}
+    <div className="projectStage"
       onTouchStart={e=>{touch.current=e.touches[0]}}
       onTouchEnd={e=>{
         if(!touch.current)return
@@ -43,13 +60,7 @@ function ProjectWheel(){
         if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy))setStep(step+(dx<0?1:-1))
         touch.current=null
       }}>
-      <div className="ring">{featured.map(([label],i)=>{
-        const Icon=visuals[i]
-        return <div key={label} className="spoke" style={{'--position':(90*i)+'deg'}}>
-          <button aria-label={'Feature '+label} aria-pressed={i===current} onClick={()=>select(i)}><Icon/></button>
-        </div>
-      })}</div>
-      <Illustration index={current} key={title}/>
+      <ProjectPreview index={current}/>
     </div>
     <div className="featureText">
       <small>Featured work · {number(current)} / 04</small>
@@ -64,7 +75,7 @@ function ProjectWheel(){
       </div>
     </div>
     <div className="projectNames">{featured.map(([label],i)=>
-      <button key={label} aria-pressed={current===i} onClick={()=>select(i)}>{label}</button>)}</div>
+      <button key={label} aria-label={'Feature '+label} aria-pressed={current===i} onClick={()=>select(i)}>{label}</button>)}</div>
   </div>
 }
 
@@ -73,11 +84,16 @@ export function Projects(){
   const [filter,setFilter]=useState('All')
   const items=projects.slice(4).filter(p=>filter==='All'||p[2]===filter)
   return <>
-    <ProjectWheel/>
+    <FeaturedProjects/>
+    <div className="moreBar">
+      <div><strong>{featured.length} featured · {projects.length-featured.length} more projects</strong>
+        <p>{projects.slice(4,7).map(p=>p[0]).join(', ')} and {projects.length-7} others</p>
+      </div>
     <button className="explore" aria-expanded={expanded} aria-controls="moreProjects"
       onClick={()=>{setExpanded(!expanded);setFilter('All')}}>
-      {expanded?'Show featured only':'Explore all projects'} <FiPlus/>
+      {expanded?'Show featured only':'Explore More'} <FiPlus/>
     </button>
+    </div>
     <div id="moreProjects" hidden={!expanded}>
     <h3>More projects</h3>
     <div className="actions filters">{['All','AI','Web','Practice'].map(type=>
@@ -146,27 +162,60 @@ export function Awards(){
   </>
 }
 const logos={Salesforce:FaSalesforce,'Google Cloud':SiGooglecloud,Cisco:SiCisco,HackerRank:SiHackerrank}
+const issuers=[...new Set(credentials.map(row=>row[0]))]
+const initials=['SF','GC','PwC','NPTEL','MS','CS','AWS','D','HR','HX','IIT B']
+function Certificate(){
+  return <div className="paper" aria-hidden="true">
+    <FiAward/><b>Certificate</b><i/><i/><i/><span>✦</span>
+  </div>
+}
 export function Credentials(){
   const [search,setSearch]=useState('')
+  const [selected,setSelected]=useState(0)
+  const [paused,setPaused]=useState(false)
   const terms=search.toLowerCase().trim().split(/\s+/)
   const matches=credentials.filter(item=>terms.every(term=>item.join(' ').toLowerCase().includes(term)))
-  const issuers=[...new Set(matches.map(item=>item[0]))]
-  return <div className="catalog">
+  const available=issuers.filter(name=>matches.some(row=>row[0]===name))
+  const current=available.includes(issuers[selected])?issuers[selected]:available[0]
+  const choose=i=>{setSelected(i);setPaused(true)}
+  function shift(delta){
+    const next=(available.indexOf(current)+delta+available.length)%available.length
+    choose(issuers.indexOf(available[next]))
+  }
+  return <div className="academy">
+    <div className="display">
+      <div className={'orbitBox'+(paused||search?' still':'')}>
+        <Certificate/>
+        <div className="constellation">{issuers.map((name,i)=>{
+          const Logo=logos[name]
+          return <div className="ray" key={name} style={{'--angle':i*360/issuers.length+'deg'}}>
+            <div className="satellite">
+              <button aria-label={name} title={name} aria-pressed={name===current}
+                disabled={!available.includes(name)} onClick={()=>choose(i)}>
+                {Logo?<Logo aria-hidden="true"/>:initials[i]}
+              </button>
+            </div>
+          </div>
+        })}</div>
+      </div>
+      {!search && <button className="rotation" onClick={()=>setPaused(!paused)}>{paused?'Resume rotation':'Pause rotation'}</button>}
+    </div>
     <div className="lookup">
-      <small>Certifications & training</small>
-      <p role="status">{matches.length} of {credentials.length} entries</p>
+      <small>{credentials.length} credentials & training entries · {issuers.length} issuers</small>
       <label><FiSearch/><input type="search" placeholder="Search issuer or topic" aria-label="Search certifications" value={search} onChange={e=>setSearch(e.target.value)}/></label>
       {search && <button onClick={()=>setSearch('')}>Clear search</button>}
-    </div>
-    <div>{!matches.length && <p>No matches. Try Java, cloud or Salesforce.</p>}
-      {issuers.map(issuer=>{
-        const Logo=logos[issuer]
-        return <div className="issuer" key={issuer}>
-          <h3>{Logo?<Logo aria-hidden="true"/>:<span aria-hidden="true">{issuer.slice(0,1)}</span>}{issuer}</h3>
-          <ul>{matches.filter(row=>row[0]===issuer).map(([,title,detail])=>
+      <div aria-live="polite">
+        {current ? <>
+          <div className="issuerNav">
+            <h3>{current}</h3>
+            <button aria-label="Previous issuer" disabled={available.length<2} onClick={()=>shift(-1)}><FiArrowLeft/></button>
+            <button aria-label="Next issuer" disabled={available.length<2} onClick={()=>shift(1)}><FiArrowRight/></button>
+          </div>
+          <small>Issuer {available.indexOf(current)+1} of {available.length}{search?' matching your search':''}</small>
+          <ul className="records">{matches.filter(row=>row[0]===current).map(([,title,detail])=>
             <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ul>
-        </div>
-      })}
+        </>:<p>No matches. Try Java, cloud or Salesforce.</p>}
+      </div>
     </div>
   </div>
 }
