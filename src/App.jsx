@@ -107,7 +107,7 @@ export default function App(){
       <nav className={open?'open':''}>{Object.entries(pages).map(([slug,title])=>
         <a key={slug} aria-current={current===slug?'location':undefined} onClick={()=>setOpen(false)} href={'#'+slug}>{title}</a>)}</nav>
       <div className="soundSlot" ref={setSoundSlot}/>
-      <a className="topLink" href="./Rushendra-Resume.pdf" download onClick={download}>Résumé <FiDownload/></a>
+      <a className="topLink" aria-label="Download résumé" href="./Rushendra-Resume.pdf" download onClick={download}>Résumé <FiDownload/></a>
     </header>
     <main>{Object.entries(routes).map(([slug,Section],i)=>
       <section key={slug} id={slug}>

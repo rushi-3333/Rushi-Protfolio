@@ -1,5 +1,4 @@
 import {createPortal} from 'react-dom'
-import { FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { useEffect, useRef, useState } from 'react'
 
 const lines = [
@@ -12,81 +11,83 @@ export default function Intro({soundSlot}) {
   const film=useRef(null)
   const voice=useRef(null)
   const [line,setLine]=useState(0)
-  const [sound,setSound]=useState('on')
   const [done,setDone]=useState(false)
+  const [motion]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(()=>{
+    if(done) return
     const video=film.current
     const audio=voice.current
-    const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start=performance.now()
     let active=true
+    let blocked=false
+    let silentVideo=false
+
+    function elapsed(){
+      if(!audio.paused && audio.readyState>=2) return audio.currentTime
+      if(motion && !silentVideo) return video.currentTime
+      return (performance.now()-start)/1000
+    }
     function sync(){
-      const speaking=!audio.paused && !audio.ended
-      const t=speaking ? audio.currentTime : video.currentTime
+      if(!active) return
+      const t=elapsed()
       setLine(t<6?0:t<13?1:2)
-      if(speaking && motion && video.readyState>=2 && !video.seeking &&
-         Math.abs(video.currentTime-t)>.45) video.currentTime=t
+      if(t>=19 || audio.ended || (video.ended && audio.paused)){
+        setDone(true)
+        return
+      }
+      if(motion && !silentVideo && video.readyState>=2 && !video.seeking &&
+         Math.abs(video.currentTime-t)>.35) video.currentTime=t
+    }
+    function narrate(){
+      blocked=false
+      audio.play().catch(error=>{
+        if(active && error.name==='NotAllowedError') blocked=true
+      })
     }
     function retry(event){
-      if(event.target.closest?.('.soundToggle') || audio.muted || audio.ended ||
-          !audio.paused || video.ended || !event.isTrusted) return
-      audio.currentTime=video.currentTime
-      audio.play().catch(()=>{})
+      if(!active || !blocked || !event.isTrusted || event.target.closest?.('.stopIntro') ||
+         audio.ended || video.ended || elapsed()>=19) return
+      audio.currentTime=elapsed()
+      narrate()
     }
-    function detach(){
-      document.removeEventListener('click',retry)
-      document.removeEventListener('keydown',retry)
+    // The captioned video starts independently of browser audio permission.
+    if(motion){
+      video.muted=true
+      video.play().catch(()=>{silentVideo=true})
     }
-    audio.addEventListener('playing',detach)
-    audio.addEventListener('timeupdate',sync)
-    video.addEventListener('timeupdate',sync)
     audio.muted=false
-    audio.play().catch(error=>{
-      if(!active) return
-      setSound('blocked')
-      if(error.name==='NotAllowedError'){
-        document.addEventListener('click',retry)
-        document.addEventListener('keydown',retry)
-      }
-    })
-    if(motion) video.play().catch(()=>{})
+    narrate()
+    const timer=setInterval(sync,125)
+    const gestures=['click','keydown','touchend']
+    gestures.forEach(type=>document.addEventListener(type,retry))
     return ()=>{
       active=false
-      detach()
-      audio.removeEventListener('playing',detach)
-      audio.removeEventListener('timeupdate',sync)
-      video.removeEventListener('timeupdate',sync)
+      clearInterval(timer)
+      gestures.forEach(type=>document.removeEventListener(type,retry))
       audio.pause()
       video.pause()
     }
-  },[])
+  },[done,motion])
 
-  function toggle(){
-    const audio=voice.current
-    audio.muted=sound==='on'
-    setSound(audio.muted?'off':'on')
-    if(!audio.muted && audio.paused){
-      const video=film.current
-      audio.currentTime=video.ended?0:video.currentTime
-      audio.play().catch(()=>setSound('blocked'))
-      if(video.ended && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-        video.play().catch(()=>{})
-      }
-    }
+  function stop(){
+    film.current.pause()
+    voice.current.pause()
+    setDone(true)
   }
-  const label=sound==='blocked'?'Enable sound':sound==='on'?'Sound on':'Sound off'
+
   return <figure className="studio">
-    <video ref={film} muted playsInline poster="./desk.jpg" src="./hello.mp4"
+    <video ref={film} autoPlay={motion && !done} muted playsInline preload="auto"
+      poster="./desk.jpg" src="./hello.mp4" disablePictureInPicture
       aria-label="A 3D version of Rushi steps away from his laptop and waves"/>
-    <audio ref={voice} src="./intro.mp3" preload="auto"
-      onPlaying={e=>setSound(e.currentTarget.muted?'off':'on')}
-      onEnded={()=>setDone(true)} />
+    <audio ref={voice} src="./intro.mp3" preload="auto" onEnded={()=>setDone(true)}/>
     <figcaption>
       <div className="sound"><small>Meet Rushi · 19s</small></div>
       <div>{lines[line]}</div>
     </figcaption>
-    {!done && soundSlot && createPortal(<button className="soundToggle" aria-label={label} aria-pressed={sound==='on'} title={sound==='on'?'Mute introduction':'Enable sound'} onClick={toggle}>
-      {sound==='on'?<FiVolume2/>:<FiVolumeX/>}<span>{label}</span>
-    </button>,soundSlot)}
+    {!done && soundSlot && createPortal(
+      <button type="button" className="stopIntro" aria-label="Stop introduction" onClick={stop}>
+        <span aria-hidden="true"/>Stop
+      </button>,soundSlot)}
   </figure>
 }
