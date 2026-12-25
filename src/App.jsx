@@ -12,15 +12,15 @@ function Resume() {
   return <a className="button" href="./Rushendra-Resume.pdf" download onClick={download}><FiDownload/> Download résumé (PDF)</a>
 }
 
-function Home() {
+function Home({soundSlot}) {
   return <>
     <div className="hero">
       <div><small>Hyderabad, India &nbsp; / &nbsp; Class of 2027</small>
         <h1>M Rushendra<br/><em>Sai Murali</em> <br/>Krishna<span>.</span></h1>
-        <p>I’m a computer science student at CMR Engineering College. I build AI tools and web apps for interview practice, shopping and event planning.</p>
+        <p>I study Computer Science and Data Science at CMR Engineering College. I build AI tools and full-stack apps that help people practise interviews, compare offers and plan events. I’m looking for software engineering and applied AI opportunities.</p>
         <div className="actions"><a className="button primary" href="#projects">Explore projects <FiArrowRight/></a><Resume/></div>
       </div>
-      <Intro/>
+      <Intro soundSlot={soundSlot}/>
     </div>
     <div className="strip">{[['about','9.67/10','B.Tech CGPA'],['projects',projects.length,'GitHub repositories'],['achievements','1st place','National hackathon'],['certifications','Training','Courses & credentials']].map(([url,title,label])=>
       <a key={url} href={'#'+url}><strong>{title}</strong>{label} <FiArrowUpRight/></a>)}</div>
@@ -71,6 +71,7 @@ function Contact(){
     </form></div>
 }
 export default function App(){
+  const [soundSlot,setSoundSlot]=useState(null)
   const [open,setOpen]=useState(false)
   const [current,setCurrent]=useState('home')
   useEffect(()=>{
@@ -105,12 +106,13 @@ export default function App(){
       <button className="menu" aria-label="Navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<FiX/>:<FiMenu/>}</button>
       <nav className={open?'open':''}>{Object.entries(pages).map(([slug,title])=>
         <a key={slug} aria-current={current===slug?'location':undefined} onClick={()=>setOpen(false)} href={'#'+slug}>{title}</a>)}</nav>
+      <div className="soundSlot" ref={setSoundSlot}/>
       <a className="topLink" href="./Rushendra-Resume.pdf" download onClick={download}>Résumé <FiDownload/></a>
     </header>
     <main>{Object.entries(routes).map(([slug,Section],i)=>
       <section key={slug} id={slug}>
         {i>0 && <div className="label"><small>0{i}</small><h2>{pages[slug]}</h2></div>}
-        <Section/>
+        <Section soundSlot={soundSlot}/>
       </section>)}</main>
     <footer><a href="#home">↑ Back to top</a><a href={github}><FiGithub/> GitHub</a><a href={linkedin}><FiLinkedin/> LinkedIn</a><a href={'mailto:'+email}><FiMail/> Email</a></footer>
   </>

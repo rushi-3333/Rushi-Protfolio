@@ -1,6 +1,6 @@
 import {FaSalesforce} from "react-icons/fa"
-import {useState} from 'react'
-import {FiArrowUpRight,FiGithub,FiMic,FiCalendar,FiLayers,FiFileText,FiCheckSquare,FiClock,FiUsers,FiCoffee,FiShoppingBag,FiScissors,FiGrid,FiCode,FiAward,FiBookmark,FiSearch,FiPlus,FiCpu,FiGlobe,FiDatabase,FiTool,FiTerminal} from 'react-icons/fi'
+import {useState,useRef} from 'react'
+import {FiArrowLeft,FiArrowRight,FiArrowUpRight,FiGithub,FiMic,FiCalendar,FiLayers,FiFileText,FiCheckSquare,FiClock,FiUsers,FiCoffee,FiShoppingBag,FiScissors,FiGrid,FiCode,FiAward,FiBookmark,FiSearch,FiPlus,FiCpu,FiGlobe,FiDatabase,FiTool,FiTerminal} from 'react-icons/fi'
 import {SiGooglecloud,SiCisco,SiHackerrank} from 'react-icons/si'
 import {projects,credentials,skills,awards,github} from './content'
 import './showcase.css'
@@ -23,13 +23,66 @@ function Illustration({index}){
   </div>
 }
 
+const featured=projects.slice(0,4)
+function ProjectWheel(){
+  const [step,setStep]=useState(0)
+  const current=((step%4)+4)%4
+  const [title,repo,,description,stack]=featured[current]
+  const touch=useRef(null)
+  function select(i){
+    const distance=(i-current+4)%4
+    setStep(step+(distance===3?-1:distance))
+  }
+  return <div className="spotlight" role="group" aria-label="Featured projects">
+    <div className="wheel" style={{'--turn':(-step*90)+'deg'}}
+      onTouchStart={e=>{touch.current=e.touches[0]}}
+      onTouchEnd={e=>{
+        if(!touch.current)return
+        const dx=e.changedTouches[0].clientX-touch.current.clientX
+        const dy=e.changedTouches[0].clientY-touch.current.clientY
+        if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy))setStep(step+(dx<0?1:-1))
+        touch.current=null
+      }}>
+      <div className="ring">{featured.map(([label],i)=>{
+        const Icon=visuals[i]
+        return <div key={label} className="spoke" style={{'--position':(90*i)+'deg'}}>
+          <button aria-label={'Feature '+label} aria-pressed={i===current} onClick={()=>select(i)}><Icon/></button>
+        </div>
+      })}</div>
+      <Illustration index={current} key={title}/>
+    </div>
+    <div className="featureText">
+      <small>Featured work · {number(current)} / 04</small>
+      <div aria-live="polite" aria-atomic="true">
+        <h3>{title}</h3><p>{description}</p>
+        <div className="tags">{stack.split(' · ').map(s=><span key={s}>{s}</span>)}</div>
+      </div>
+      <div className="featureNav">
+        <a href={github+'/'+repo}><FiGithub/> View source <FiArrowUpRight/></a>
+        <button aria-label="Previous project" onClick={()=>setStep(step-1)}><FiArrowLeft/></button>
+        <button aria-label="Next project" onClick={()=>setStep(step+1)}><FiArrowRight/></button>
+      </div>
+    </div>
+    <div className="projectNames">{featured.map(([label],i)=>
+      <button key={label} aria-pressed={current===i} onClick={()=>select(i)}>{label}</button>)}</div>
+  </div>
+}
+
 export function Projects(){
+  const [expanded,setExpanded]=useState(false)
   const [filter,setFilter]=useState('All')
-  const items=projects.filter(p=>filter==='All'||p[2]===filter)
+  const items=projects.slice(4).filter(p=>filter==='All'||p[2]===filter)
   return <>
+    <ProjectWheel/>
+    <button className="explore" aria-expanded={expanded} aria-controls="moreProjects"
+      onClick={()=>{setExpanded(!expanded);setFilter('All')}}>
+      {expanded?'Show featured only':'Explore all projects'} <FiPlus/>
+    </button>
+    <div id="moreProjects" hidden={!expanded}>
+    <h3>More projects</h3>
     <div className="actions filters">{['All','AI','Web','Practice'].map(type=>
       <button key={type} aria-pressed={type===filter} onClick={()=>setFilter(type)}>{type}</button>)}
-      <span aria-live="polite">{items.length} repositories</span>
+      <span aria-live="polite">{items.length} {items.length===1?'repository':'repositories'}</span>
     </div>
     <ol className="path">
       {items.map(project=>{
@@ -48,6 +101,7 @@ export function Projects(){
       })}
     </ol>
     <a className="button repoLink" href={github+'?tab=repositories'}><FiGithub/> All repositories on GitHub <FiArrowUpRight/></a>
+    </div>
   </>
 }
 
