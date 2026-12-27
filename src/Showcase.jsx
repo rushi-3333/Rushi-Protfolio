@@ -10,7 +10,7 @@ function DemoLink({repo}){
   const demo=demos.find(item=>item.repo===repo)
   if(!demo) return null
   return <a className="demoLink" href={'./demos/'+demo.path}>
-    {demo.kind==='Static app'?'Open live demo':'Try interactive sample'} <FiArrowUpRight/>
+    Open app <FiArrowUpRight/>
   </a>
 }
 
@@ -95,7 +95,7 @@ export function Projects(){
   const items=projects.slice(4).filter(p=>filter==='All'||p[2]===filter)
   return <>
     <FeaturedProjects/>
-    <a className="button repoLink" href="./demos/">Browse all {demos.length} demos <FiArrowUpRight/></a>
+    <a className="button repoLink" href="./demos/">Open the browser apps <FiArrowUpRight/></a>
     <div className="moreBar">
       <div><strong>{featured.length} featured · {projects.length-featured.length} more projects</strong>
         <p>{projects.slice(4,7).map(p=>p[0]).join(', ')} and {projects.length-7} others</p>

@@ -4,7 +4,6 @@ from html import escape
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -46,24 +45,10 @@ def build(project):
                     if len(path.parts) > 1 and path.parts[0] not in public_dirs:
                         continue
                     dest = target / path
-                elif slug == "alumni":
-                    if path.parts[0] not in {"src", "demo.html", "tsconfig.json", "vite.config.ts",
-                            "package-lock.json", "package.json", "postcss.config.js", "tailwind.config.ts",
-                            "tsconfig.app.json", "tsconfig.node.json"} and str(path) != "public/placeholder.svg":
-                        continue
-                    dest = work / path
-                elif str(path) == "demo/index.html":
-                    dest = target / "index.html"
                 else:
                     continue
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source.read(entry))
-        if slug == "alumni":
-            subprocess.run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=work, check=True)
-            subprocess.run(["npm", "run", "build", "--", "--mode", "directory", "--base", "./"],
-                           cwd=work, check=True)
-            shutil.copytree(work / "dist", target, dirs_exist_ok=True)
-            (target / "demo.html").rename(target / "index.html")
         page = output / project["path"]
         if not (page / "index.html" if page.is_dir() else page).is_file():
             raise FileNotFoundError(project["path"])
