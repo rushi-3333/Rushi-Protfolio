@@ -1,0 +1,90 @@
+[
+  {
+    "repo": "AI-INTERVIEW",
+    "commit": "9f649f785294f3059d4138107d887dde27dcd4fa",
+    "path": "interview/",
+    "name": "AI Interview Coach",
+    "kind": "Interactive sample",
+    "summary": "Practice three role-specific questions and get a checklist for each answer."
+  },
+  {
+    "repo": "Alunite",
+    "commit": "b1f830716fc049cc0274dd5800517f4e35f3ece0",
+    "path": "alumni/",
+    "name": "Alunite",
+    "kind": "Interactive sample",
+    "summary": "Find sample alumni by year and skill, then build a shortlist."
+  },
+  {
+    "repo": "amazon-project",
+    "commit": "725b326b9c5332ab89993dd48af0b1754298f5db",
+    "path": "store/amazon.html",
+    "name": "Storefront",
+    "kind": "Static app",
+    "summary": "Search 42 products, compare delivery charges and place a demo order."
+  },
+  {
+    "repo": "astraee",
+    "commit": "d524e769b57d5fed460df4a4e46f82ff956b3caa",
+    "path": "astrae/",
+    "name": "ASTRAE",
+    "kind": "Interactive sample",
+    "summary": "See how prices, coupons and delivery speed change an offer’s score."
+  },
+  {
+    "repo": "ATS-Score-Checker",
+    "commit": "abf4f87dddbe8540a50df286bb9f39d18ffd99dc",
+    "path": "ats/",
+    "name": "ATS Score Checker",
+    "kind": "Interactive sample",
+    "summary": "Edit sample résumé text and check keyword coverage for three roles."
+  },
+  {
+    "repo": "cloud-exam-system",
+    "commit": "8ffd8cd820b0c036d29205ec727c4a14fec63539",
+    "path": "exam/",
+    "name": "Cloud Exam System",
+    "kind": "Interactive sample",
+    "summary": "Take a timed quiz and review each explanation."
+  },
+  {
+    "repo": "Darshi-foods",
+    "commit": "b5cd3b4d7600cbb30ac29760b8a132d32d04b106",
+    "path": "food/",
+    "name": "Darshi Foods",
+    "kind": "Static app",
+    "summary": "Browse the menu, fill a cart and try a simulated checkout."
+  },
+  {
+    "repo": "DocuMind",
+    "commit": "64ad823202fd3490957252307428637e7bbbbe69",
+    "path": "documents/",
+    "name": "DocuMind",
+    "kind": "Interactive sample",
+    "summary": "Search a sample handbook and see the page behind each answer."
+  },
+  {
+    "repo": "mov-ment",
+    "commit": "d824a5de0b2f375b46a02d7ab17c97a1ceb0579f",
+    "path": "events/",
+    "name": "Mov-Ment",
+    "kind": "Interactive sample",
+    "summary": "Estimate an event budget, save a booking and cancel it."
+  },
+  {
+    "repo": "Rock-Paper-Scissors-Game",
+    "commit": "fd207ec7ce07f974f32ae3a61c5a05e58aa80e22",
+    "path": "rps/RPS.html",
+    "name": "Rock Paper Scissors",
+    "kind": "Static app",
+    "summary": "Play a round or turn on autoplay and track the score."
+  },
+  {
+    "repo": "Simple-Calculator",
+    "commit": "4c8215f9e8007b23c579fcb2d56b08bec263d451",
+    "path": "calculator/",
+    "name": "Calculator",
+    "kind": "Static app",
+    "summary": "Calculate with your keyboard or the on-screen keypad."
+  }
+]

@@ -229,3 +229,7 @@
   .lookup {padding:10px 4px}
   .records {min-height:0}
 }
+
+.demoLink {display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#39337c;margin-top:15px;text-decoration:underline;text-underline-offset:4px}
+.demoLink:focus-visible {outline:3px solid #177871;outline-offset:4px}
+.featureText .featureNav {margin-top:14px}

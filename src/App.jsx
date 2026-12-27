@@ -22,7 +22,7 @@ function Home({soundSlot}) {
       </div>
       <Intro soundSlot={soundSlot}/>
     </div>
-    <div className="strip">{[['about','9.67/10','B.Tech CGPA'],['projects',projects.length,'GitHub repositories'],['achievements','1st place','National hackathon'],['certifications','Training','Courses & credentials']].map(([url,title,label])=>
+    <div className="strip">{[['about','9.59/10','B.Tech CGPA'],['projects',projects.length,'GitHub repositories'],['achievements','1st place','National hackathon'],['certifications','Training','Courses & credentials']].map(([url,title,label])=>
       <a key={url} href={'#'+url}><strong>{title}</strong>{label} <FiArrowUpRight/></a>)}</div>
 
   </>
@@ -34,7 +34,7 @@ function About() {
     <p>Outside coding, I represent my class, coordinate technical workshops and take part in hackathons. I’m interested in software engineering, full-stack development and applied AI.</p>
     <h2>Education</h2>
     {[
-      ['2023–2027','CMR Engineering College','B.Tech CSE (Data Science) · CGPA 9.67/10'],
+      ['2023–2027','CMR Engineering College','B.Tech CSE (Data Science) · CGPA 9.59/10'],
       ['2023','Sri Chaitanya Jr. College','Intermediate (MPC) · 951/1000'],
       ['2021','V V Vidyalayam','SSC · GPA 10/10'],
     ].map(([year,title,score])=><article key={year}><small>{year}</small><h3>{title}</h3>{score}</article>)}

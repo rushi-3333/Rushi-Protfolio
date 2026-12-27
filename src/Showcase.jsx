@@ -4,6 +4,15 @@ import {FiArrowLeft,FiArrowRight,FiArrowUpRight,FiGithub,FiMic,FiCalendar,FiLaye
 import {SiGooglecloud,SiCisco,SiHackerrank} from 'react-icons/si'
 import {projects,credentials,skills,awards,github} from './content'
 import './showcase.css'
+import demos from './demos.json'
+
+function DemoLink({repo}){
+  const demo=demos.find(item=>item.repo===repo)
+  if(!demo) return null
+  return <a className="demoLink" href={'./demos/'+demo.path}>
+    {demo.kind==='Static app'?'Open live demo':'Try interactive sample'} <FiArrowUpRight/>
+  </a>
+}
 
 const visuals=[FiMic,FiLayers,FiCalendar,FiFileText,FiCheckSquare,FiClock,FiUsers,FiCoffee,FiShoppingBag,FiScissors,FiGrid,FiCode]
 const number=n=>String(n+1).padStart(2,'0')
@@ -68,6 +77,7 @@ function FeaturedProjects(){
         <h3>{title}</h3><p>{description}</p>
         <div className="tags">{stack.split(' · ').map(s=><span key={s}>{s}</span>)}</div>
       </div>
+      <DemoLink repo={repo}/>
       <div className="featureNav">
         <a href={github+'/'+repo}><FiGithub/> View source <FiArrowUpRight/></a>
         <button aria-label="Previous project" onClick={()=>setStep(step-1)}><FiArrowLeft/></button>
@@ -85,6 +95,7 @@ export function Projects(){
   const items=projects.slice(4).filter(p=>filter==='All'||p[2]===filter)
   return <>
     <FeaturedProjects/>
+    <a className="button repoLink" href="./demos/">Browse all {demos.length} demos <FiArrowUpRight/></a>
     <div className="moreBar">
       <div><strong>{featured.length} featured · {projects.length-featured.length} more projects</strong>
         <p>{projects.slice(4,7).map(p=>p[0]).join(', ')} and {projects.length-7} others</p>
@@ -111,6 +122,7 @@ export function Projects(){
             <h3><a href={github+'/'+repo}>{title} <FiArrowUpRight/></a></h3>
             <p>{text}</p>
             <div className="tags">{stack.split(' · ').map(s=><span key={s}>{s}</span>)}</div>
+            <DemoLink repo={repo}/>
           </div>
           <Illustration index={index}/>
         </li>
