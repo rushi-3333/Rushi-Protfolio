@@ -9,7 +9,7 @@ import demos from './demos.json'
 function DemoLink({repo}){
   const demo=demos.find(item=>item.repo===repo)
   if(!demo) return null
-  return <a className="demoLink" href={'./demos/'+demo.path}>
+  return <a className="demoLink" href={demo.path.startsWith('https://') ? demo.path : './demos/'+demo.path}>
     Open app <FiArrowUpRight/>
   </a>
 }
@@ -95,7 +95,7 @@ export function Projects(){
   const items=projects.slice(4).filter(p=>filter==='All'||p[2]===filter)
   return <>
     <FeaturedProjects/>
-    <a className="button repoLink" href="./demos/">Open the browser apps <FiArrowUpRight/></a>
+    <a className="button repoLink" href="./demos/">Open the app directory <FiArrowUpRight/></a>
     <div className="moreBar">
       <div><strong>{featured.length} featured · {projects.length-featured.length} more projects</strong>
         <p>{projects.slice(4,7).map(p=>p[0]).join(', ')} and {projects.length-7} others</p>

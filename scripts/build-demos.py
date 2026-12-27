@@ -63,6 +63,6 @@ def card(project):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(build, manifest))
+        list(pool.map(build, [m for m in manifest if m["kind"] == "Static app"]))
     template = (root / "scripts/gallery.html").read_text()
     (output / "index.html").write_text(template.replace("<!--cards-->", "\n".join(map(card, manifest))))

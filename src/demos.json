@@ -1,5 +1,77 @@
 [
   {
+    "repo": "AI-INTERVIEW",
+    "commit": "b3c6c5edbbd6ad7251d8ccae6c4dadd1094e1677",
+    "path": "https://ai-interview-seven-kappa.vercel.app/",
+    "name": "AI Mock Interview Coach",
+    "summary": "Practise a role-specific interview and review your answers with Gemini. Use anonymized material only.",
+    "kind": "18+ · Gemini"
+  },
+  {
+    "repo": "DocuMind",
+    "commit": "c7a709b16400344a4f0078253cf6adaae10d19d0",
+    "path": "https://documind-pi-lovat.vercel.app/",
+    "name": "DocuMind",
+    "summary": "Ask questions about a non-sensitive PDF and check the passages behind each answer.",
+    "kind": "18+ · Gemini"
+  },
+  {
+    "repo": "ATS-Score-Checker",
+    "commit": "23797e273961093d561d7f43373a904741f417bb",
+    "path": "https://ats-score-checker-peach.vercel.app/",
+    "name": "ATS Score Checker",
+    "summary": "Upload an anonymized résumé PDF for a score and suggestions from Gemini.",
+    "kind": "18+ · Gemini"
+  },
+  {
+    "repo": "amazon-project",
+    "commit": "c8a448563f7e39fdfb87d9d8d5f5da658ef49861",
+    "path": "https://rushi-storefront.vercel.app/",
+    "name": "Storefront",
+    "summary": "Search products, choose delivery options and submit or cancel a guest order. No payment or delivery.",
+    "kind": "Guest checkout"
+  },
+  {
+    "repo": "Darshi-foods",
+    "commit": "da64f1c3f7fcf6cf581500008cfea7b13dc02aae",
+    "path": "https://rushi-darshi-foods.vercel.app/",
+    "name": "Darshi Foods",
+    "summary": "Build a cart, request a table and track a guest order. No payment or food delivery.",
+    "kind": "Guest checkout"
+  },
+  {
+    "repo": "mov-ment",
+    "commit": "570bfa19539a25ca9b7e413cee8a682df15f4ed8",
+    "path": "https://mov-ment.vercel.app/",
+    "name": "Mov-Ment",
+    "summary": "Book or reschedule events and download invoices. Private accounts only. No payment capture.",
+    "kind": "Private sign-in"
+  },
+  {
+    "repo": "cloud-exam-system",
+    "commit": "bb3a1be79b2ac46cdf74f0de268e4a91a4187c5a",
+    "path": "https://cloud-exam-system.vercel.app/",
+    "name": "Cloud Exam System",
+    "summary": "Take a timed exam or review results as an administrator. A private account is required.",
+    "kind": "Private sign-in"
+  },
+  {
+    "repo": "Alunite",
+    "commit": "de01d3bd72a6cb9dcfbdc27243747109cce50089",
+    "path": "https://alunite-five.vercel.app/",
+    "name": "Alunite",
+    "summary": "Explore campus events, alumni profiles and job postings. A private account is required.",
+    "kind": "Private sign-in"
+  },
+  {
+    "repo": "astraee",
+    "commit": "faa591e0873809ba99f43faefdd0c5e8dc35e188",
+    "path": "https://astraee.vercel.app/",
+    "name": "ASTRAE",
+    "summary": "Explore the customer and staff dashboards. Private access only. Live partner pricing is pending.",
+    "kind": "Private sign-in"
+  },
+  {
     "repo": "Rock-Paper-Scissors-Game",
     "commit": "fd207ec7ce07f974f32ae3a61c5a05e58aa80e22",
     "path": "rps/RPS.html",

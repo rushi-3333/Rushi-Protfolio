@@ -18,4 +18,4 @@ Use Node.js 24, then run `npm ci` and `npm run dev`. Check changes with `npm run
 
 ## [Browser apps](https://rushi-3333.github.io/Rushi-Protfolio/demos/)
 
-The Pages workflow uses Python 3, curl and npm. The calculator and game are pinned by commit in src/demos.json. Run npm run build and npm run preview to check the published paths. Full-stack repositories link to their source until production workflows are verified. No database or API key is needed for the browser apps.
+The Pages workflow uses Python 3, curl and npm. The calculator and game are pinned by commit in src/demos.json. Run npm run build and npm run preview to check the published paths. The directory links directly to Vercel for each hosted project and lists the corresponding GitHub revision. No database or API key is needed for the browser apps.
