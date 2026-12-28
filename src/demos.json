@@ -41,35 +41,35 @@
   },
   {
     "repo": "mov-ment",
-    "commit": "d0d5daff06dc9ed58ee6387c3a3674e98141b1c0",
+    "commit": "b1e90a0590017d1232c7695d46527c878151c032",
     "path": "https://mov-ment.vercel.app/",
     "name": "Mov-Ment",
-    "summary": "Book or reschedule events and download invoices. Private accounts only. No payment capture.",
-    "kind": "Private sign-in"
+    "summary": "Register to book or reschedule events and download invoices. Managers need approval. No payment capture.",
+    "kind": "Open registration"
   },
   {
     "repo": "cloud-exam-system",
-    "commit": "ce4a9cf4fb574480a86554adfcd51ba578edecdd",
+    "commit": "9f51789820565ef6267d6d85d073e02c49c40de0",
     "path": "https://cloud-exam-system.vercel.app/",
     "name": "Cloud Exam System",
-    "summary": "Take a timed exam or review results as an administrator. A private account is required.",
-    "kind": "Private sign-in"
+    "summary": "Register as a student, take a timed practice exam and review your results.",
+    "kind": "Open registration"
   },
   {
     "repo": "Alunite",
-    "commit": "1559da5e12a3a2a25a7c45dcd6927ea1630aeb38",
+    "commit": "4209f48d5b0cc51e81fcd585fb863a406be724bb",
     "path": "https://alunite-five.vercel.app/",
     "name": "Alunite",
-    "summary": "Explore campus events, alumni profiles and job postings. A private account is required.",
-    "kind": "Private sign-in"
+    "summary": "Join as a student or alumnus to browse profiles, events and job postings.",
+    "kind": "Open registration"
   },
   {
     "repo": "astraee",
-    "commit": "3634beb29769267cf3a07b542576a8f10981420f",
+    "commit": "750cc6dc43b7aa1dbb6c958e82462fa0cedffc2d",
     "path": "https://astraee.vercel.app/",
     "name": "ASTRAE",
-    "summary": "Explore the customer and staff dashboards. Private access only. Live partner pricing is pending.",
-    "kind": "Private sign-in"
+    "summary": "Create a customer account and search the catalog. Live partner pricing is pending.",
+    "kind": "Open registration"
   },
   {
     "repo": "Rock-Paper-Scissors-Game",
