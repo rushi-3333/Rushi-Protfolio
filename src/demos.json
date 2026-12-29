@@ -41,7 +41,7 @@
   },
   {
     "repo": "mov-ment",
-    "commit": "3e452d650ca9cc7043b6e91b833471e843ad9425",
+    "commit": "6998a3506fa3465233864532dd2d7a36c2725c75",
     "path": "https://mov-ment.vercel.app/",
     "name": "Mov-Ment",
     "summary": "Register to book or reschedule events and download invoices. Managers need approval. No payment capture.",
