@@ -1,7 +1,7 @@
 [
   {
     "repo": "AI-INTERVIEW",
-    "commit": "7fabda3f520c7f1d92e8aad9f56f7bda0e079332",
+    "commit": "a15a9eb3d70bb862863275bf742ca6291cce4f67",
     "path": "https://ai-interview-seven-kappa.vercel.app/",
     "name": "AI Mock Interview Coach",
     "summary": "Practise a role-specific interview and review your answers with Gemini. Use anonymized material only.",
