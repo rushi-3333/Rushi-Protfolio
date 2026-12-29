@@ -15,7 +15,43 @@ small{color:#117467;font:600 12px/1.4 monospace;text-transform:uppercase;letter-
 small:before{counter-increment:project;content:counter(project,decimal-leading-zero) ' / '}
 h2{letter-spacing:-.03em;line-height:1.22;margin:18px 0 0}h2 a{text-decoration:none}
 article p{color:#435469;margin:12px 0 22px}.source{margin-top:auto;font-size:14px;width:fit-content}footer{padding-top:0}
+article[hidden]{display:none}
+.search:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.search input,.search button{font:inherit;border-radius:10px;padding:10px 14px;border:1px solid #82abae}
+.search input{flex:1 1 200px;max-width:480px;min-width:0}
+.search button{background:#74ebd9;color:#102f40;cursor:pointer;font-weight:600}
+.search output{color:#deedf4;font-size:.92rem}
+.search :focus-visible{outline:3px solid #ffda7a;outline-offset:3px}
 </style></head>
 <body><header><div><a href="../#projects">← Rushi Manala</a><h1>Project directory</h1>
-<p>Try the public tools or browse the code behind each app. Private sign-ins are available from Rushi. Gemini tools are for adults only. Keep sensitive data out of uploads.</p></div></header>
-<main><!--cards--></main><footer><a href="https://github.com/rushi-3333">GitHub profile ↗</a></footer></body></html>
+<p>Try the public tools or browse the code behind each app. Private sign-ins are available from Rushi. Gemini tools are for adults only. Keep sensitive data out of uploads.</p>
+<div class="search" role="search" hidden>
+  <input type="search" aria-label="Search projects" placeholder="Find projects by name or feature">
+  <button type="button">Clear</button>
+  <output aria-live="polite"></output>
+</div></div></header>
+<main><!--cards--></main><footer><a href="https://github.com/rushi-3333">GitHub profile ↗</a></footer><script>
+  const controls = document.querySelector('.search');
+  const search = controls.querySelector('input');
+  const projects = [...document.querySelectorAll('article')];
+  function filterProjects() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const card of projects) {
+      const text = card.textContent.toLowerCase();
+      card.hidden = !terms.every(term => text.includes(term));
+      if (!card.hidden) count++;
+    }
+    controls.querySelector('output').textContent = count
+      ? count + ' of ' + projects.length + ' projects'
+      : 'No matches. Try a shorter search.';
+  }
+  controls.hidden = false;
+  search.oninput = filterProjects;
+  controls.querySelector('button').onclick = () => {
+    search.value = '';
+    filterProjects();
+    search.focus();
+  };
+  filterProjects();
+</script></body></html>

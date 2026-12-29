@@ -1,7 +1,7 @@
 [
   {
     "repo": "AI-INTERVIEW",
-    "commit": "0303678c5080b8cc3c2c1142a1c4e84361a7f9a4",
+    "commit": "7fabda3f520c7f1d92e8aad9f56f7bda0e079332",
     "path": "https://ai-interview-seven-kappa.vercel.app/",
     "name": "AI Mock Interview Coach",
     "summary": "Practise a role-specific interview and review your answers with Gemini. Use anonymized material only.",
@@ -9,7 +9,7 @@
   },
   {
     "repo": "DocuMind",
-    "commit": "ddcb4d2ae22aaedf0d6f4933b575c6b8f58c9f50",
+    "commit": "f41a2381f496b97b9b50072437a115132823d6d8",
     "path": "https://documind-pi-lovat.vercel.app/",
     "name": "DocuMind",
     "summary": "Ask questions about a non-sensitive PDF and check the passages behind each answer.",
@@ -17,7 +17,7 @@
   },
   {
     "repo": "ATS-Score-Checker",
-    "commit": "9f6ec9d2f19073185c8e3eff0c4f495c856772b7",
+    "commit": "3da90dc39501955cb3f9b3569293af5cf7c13ee0",
     "path": "https://ats-score-checker-peach.vercel.app/",
     "name": "ATS Score Checker",
     "summary": "Upload an anonymized résumé PDF for a score and suggestions from Gemini.",
@@ -25,7 +25,7 @@
   },
   {
     "repo": "amazon-project",
-    "commit": "0f17a823be8fc859984b43464416f97a64e1b365",
+    "commit": "cfbbc6f2e9b24fa5db7767191ddbc8228a882f70",
     "path": "https://rushi-storefront.vercel.app/",
     "name": "Storefront",
     "summary": "Search products, choose delivery options and submit or cancel a guest order. No payment or delivery.",
@@ -33,7 +33,7 @@
   },
   {
     "repo": "Darshi-foods",
-    "commit": "c437b04548d6ffb2ac78bfcb3b79c55b1b6e7b53",
+    "commit": "9abd5e07b5efb4ee2b0a3954504500d30551f8ac",
     "path": "https://rushi-darshi-foods.vercel.app/",
     "name": "Darshi Foods",
     "summary": "Build a cart, request a table and track a guest order. No payment or food delivery.",
@@ -41,7 +41,7 @@
   },
   {
     "repo": "mov-ment",
-    "commit": "b1e90a0590017d1232c7695d46527c878151c032",
+    "commit": "3e452d650ca9cc7043b6e91b833471e843ad9425",
     "path": "https://mov-ment.vercel.app/",
     "name": "Mov-Ment",
     "summary": "Register to book or reschedule events and download invoices. Managers need approval. No payment capture.",
@@ -49,7 +49,7 @@
   },
   {
     "repo": "cloud-exam-system",
-    "commit": "9f51789820565ef6267d6d85d073e02c49c40de0",
+    "commit": "a00b89509a423c138985b9c427eafe099881f5d4",
     "path": "https://cloud-exam-system.vercel.app/",
     "name": "Cloud Exam System",
     "summary": "Register as a student, take a timed practice exam and review your results.",
@@ -57,7 +57,7 @@
   },
   {
     "repo": "Alunite",
-    "commit": "4209f48d5b0cc51e81fcd585fb863a406be724bb",
+    "commit": "85019f218070dbb86bf19dc45e601bc2aacbfd3e",
     "path": "https://alunite-five.vercel.app/",
     "name": "Alunite",
     "summary": "Join as a student or alumnus to browse profiles, events and job postings.",
@@ -65,7 +65,7 @@
   },
   {
     "repo": "astraee",
-    "commit": "750cc6dc43b7aa1dbb6c958e82462fa0cedffc2d",
+    "commit": "72c9dbbd9282b3337757beda5279fdd4d90db015",
     "path": "https://astraee.vercel.app/",
     "name": "ASTRAE",
     "summary": "Create a customer account and search the catalog. Live partner pricing is pending.",
@@ -73,7 +73,7 @@
   },
   {
     "repo": "Rock-Paper-Scissors-Game",
-    "commit": "fd207ec7ce07f974f32ae3a61c5a05e58aa80e22",
+    "commit": "e2d6e012a528fc6a157848423db64d30e3ed3e3b",
     "path": "rps/RPS.html",
     "name": "Rock Paper Scissors",
     "kind": "Static app",
@@ -81,7 +81,7 @@
   },
   {
     "repo": "Simple-Calculator",
-    "commit": "4c8215f9e8007b23c579fcb2d56b08bec263d451",
+    "commit": "b9af9f5822db138d44c67e1cab6682f5afd7e1f1",
     "path": "calculator/",
     "name": "Calculator",
     "kind": "Static app",
