@@ -8,6 +8,12 @@ import { pages, projects, github, linkedin, email } from './content'
 const routes = {home:Home, projects:Projects, about:About, skills:Skills, achievements:Awards, certifications:Credentials, contact:Contact}
 const name = 'M Rushendra Sai Murali Krishna'
 
+function LinkedIn({children = 'LinkedIn'}) {
+  return <a className="linkedinProfile" href={linkedin} target="_blank" rel="noopener noreferrer">
+    <FiLinkedin aria-hidden="true"/> {children} <FiArrowUpRight aria-hidden="true"/>
+  </a>
+}
+
 function Resume() {
   return <a className="button" href="./Rushendra-Resume.pdf" download onClick={download}><FiDownload/> Download résumé (PDF)</a>
 }
@@ -19,6 +25,7 @@ function Home({soundSlot}) {
         <h1>M Rushendra<br/><em>Sai Murali</em> <br/>Krishna<span>.</span></h1>
         <p>I study Computer Science and Data Science at CMR Engineering College. I build AI tools and full-stack apps that help people practise interviews, compare offers and plan events. I’m looking for software engineering and applied AI opportunities.</p>
         <div className="actions"><a className="button primary" href="#projects">Explore projects <FiArrowRight/></a><Resume/></div>
+        <LinkedIn>View my LinkedIn profile</LinkedIn>
       </div>
       <Intro soundSlot={soundSlot}/>
     </div>
@@ -60,6 +67,7 @@ function Contact(){
   return <div className="split">
     <div><h2>Let’s talk.</h2><p>Have an internship opportunity, a project idea or a question about my work? Send me a message.</p>
       <p><a href={'mailto:'+email}>{email}</a></p>
+      <p><LinkedIn>Connect on LinkedIn</LinkedIn></p>
       <p><a href="tel:+919441252131">+91 94412 52131</a></p>
       <address>Medchal, Hyderabad, Telangana, India<br/>Home district · Khammam, Telangana</address><Resume/>
     </div>
@@ -115,6 +123,6 @@ export default function App(){
         {i>0 && <div className="label"><small>0{i}</small><h2>{pages[slug]}</h2></div>}
         <Section soundSlot={soundSlot}/>
       </section>)}</main>
-    <footer><a href="#home">↑ Back to top</a><a href={github}><FiGithub/> GitHub</a><a href={linkedin}><FiLinkedin/> LinkedIn</a><a href={'mailto:'+email}><FiMail/> Email</a></footer>
+    <footer><a href="#home">↑ Back to top</a><a href={github}><FiGithub/> GitHub</a><LinkedIn/><a href={'mailto:'+email}><FiMail/> Email</a></footer>
   </>
 }
