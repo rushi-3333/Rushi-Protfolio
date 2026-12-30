@@ -121,3 +121,7 @@ figcaption {background:#fff;padding:16px 24px 20px;font-size:15px;min-height:146
 }
 aside img {width:100%;height:auto;display:block;border-radius:14px}
 .hero>*,.split>* {min-width:0}
+.linkedinProfile {display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.linkedinProfile:hover,.linkedinProfile:focus-visible {text-decoration:underline;text-underline-offset:4px}
+.hero .linkedinProfile {color:#09579e;min-height:40px}
+.hero .actions {margin-bottom:8px}
