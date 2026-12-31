@@ -25,7 +25,7 @@
   },
   {
     "repo": "amazon-project",
-    "commit": "cfbbc6f2e9b24fa5db7767191ddbc8228a882f70",
+    "commit": "d111e9da8d3921760e0dc43887535b6a79d8c8ad",
     "path": "https://rushi-storefront.vercel.app/",
     "name": "Storefront",
     "summary": "Search products, choose delivery options and submit or cancel a guest order. No payment or delivery.",
@@ -33,7 +33,7 @@
   },
   {
     "repo": "Darshi-foods",
-    "commit": "9abd5e07b5efb4ee2b0a3954504500d30551f8ac",
+    "commit": "05705373a4e341683314a5dc741e3d088a8e9275",
     "path": "https://rushi-darshi-foods.vercel.app/",
     "name": "Darshi Foods",
     "summary": "Build a cart, request a table and track a guest order. No payment or food delivery.",
